@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UMIC Season 10 - Live Scoreboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#101827;color:white;font-family:Arial,sans-serif}
+.container{max-width:600px;margin:auto}
+header{text-align:center;padding:25px 10px}
+h1{color:#f5c542;margin-bottom:8px}
+.subtitle{color:#cbd5e1}
+.status{background:#183b2a;color:#8df0ae;padding:10px;border-radius:8px;text-align:center;margin:15px 0}
+.card{background:#1e293b;border-radius:12px;padding:15px;margin:10px 0;display:flex;justify-content:space-between;align-items:center}
+.rank{color:#f5c542;font-weight:bold;width:35px}
+.name{flex:1;font-weight:bold}
+.votes{color:#f5c542;font-size:20px;font-weight:bold}
+.updated{text-align:center;color:#94a3b8;font-size:12px;margin-top:20px}
+button{background:#f5c542;color:#101827;border:0;padding:12px 20px;border-radius:8px;font-weight:bold}
+.center{text-align:center}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>UMIC SEASON 10</h1>
+<div class="subtitle">UNCOMMON MUSIC ICONS</div>
+<h2>LIVE SCOREBOARD</h2>
+</header>
+<div class="status" id="status">Connecting to live votes...</div>
+<div id="scores"></div>
+<div class="updated" id="updated">Waiting for data...</div>
+<div class="center" style="margin-top:20px">
+<button onclick="loadScores()">REFRESH SCORES</button>
+</div>
+</div>
+<script>
+const API="https://umic-vote-api.acgfoundation1.workers.dev/leaderboard";
+
+async function loadScores(){
+ const status=document.getElementById("status");
+ try{
+  const response=await fetch(API,{cache:"no-store"});
+  if(!response.ok)throw new Error("Server response "+response.status);
+  const data=await response.json();
+  if(!Array.isArray(data))throw new Error("Invalid leaderboard data");
+  document.getElementById("scores").innerHTML=data.map((c,i)=>`
+   <div class="card">
+    <span class="rank">${i+1}.</span>
+    <span class="name">${escapeHTML(c.name)}</span>
+    <span class="votes">${Number(c.total_votes)||0}</span>
+   </div>`).join("");
+  status.textContent="● LIVE SCOREBOARD";
+  document.getElementById("updated").textContent=
+   "Last updated: "+new Date().toLocaleTimeString();
+ }catch(error){
+  status.textContent="Unable to load scores. Retrying...";
+  document.getElementById("updated").textContent=error.message;
+ }
+}
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ })[c]);
+}
+loadScores();
+setInterval(loadScores,10000);
+</script>
+</body>
+</html>
