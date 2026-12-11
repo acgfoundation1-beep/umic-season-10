@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UMIC Season 10 - Grand Finale</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #100c27;
+  color: white;
+}
+header {
+  text-align: center;
+  padding: 30px 15px;
+  background: #170f30;
+  border-bottom: 3px solid #e3bd62;
+}
+h1 { color: #e3bd62; }
+h2 { color: #e3bd62; }
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+.schedule {
+  text-align: center;
+  background: #211a40;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+.contestant {
+  background: #211a40;
+  border: 1px solid #59477f;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.name { font-size: 17px; font-weight: bold; }
+.score {
+  color: #e3bd62;
+  font-size: 24px;
+  font-weight: bold;
+}
+.rules {
+  background: #211a40;
+  padding: 20px;
+  border-radius: 12px;
+  line-height: 1.7;
+  margin-top: 25px;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #c9c1dc;
+  border-top: 2px solid #e3bd62;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <p>ACTION BY GRACE FOUNDATION PRESENTS</p>
+  <h1>UMIC SEASON 10</h1>
+  <h2>GRAND FINALE</h2>
+  <p>UNCOMMON MUSIC ICONS</p>
+</header>
+
+<div class="container">
+
+<div class="schedule">
+  <h2>STAGE 2 LIVE SCOREBOARD</h2>
+  <p>Facebook Reaction Voting</p>
+  <p>Opening: 15 December 2026 – 12:00 AM</p>
+  <p>Closing: 19 December 2026 – 9:00 PM</p>
+  <p>All times are Nigerian time.</p>
+  <strong>Five Qualified Finalists</strong>
+</div>
+
+<div id="scoreboard"></div>
+
+<div class="rules">
+  <h2>VOTING RULES</h2>
+  <p>1. Voting takes place on the Action by Grace Foundation Facebook Page.</p>
+  <p>2. All Facebook reaction types count.</p>
+  <p>3. Only reactions from accounts following the Facebook Page qualify.</p>
+  <p>4. Verification will be conducted using the agreed hybrid verification process.</p>
+  <p>5. The finalist with the highest verified valid reactions wins.</p>
+  <p><strong>Note:</strong> Scores displayed here are placeholders until verified results are entered. This page does not automatically collect Facebook reactions.</p>
+</div>
+
+</div>
+
+<footer>
+  <strong>UMIC SEASON 10</strong>
+  <p>Powered by Action by Grace Foundation</p>
+  <p>Celebrating Uncommon Music Icons</p>
+</footer>
+
+<script>
+const finalists = [
+  "Ekele PraiseGod",
+  "Alhassan Sussan Omojo",
+  "Gabriel Deborah",
+  "Alade Gabriel",
+  "Joy Sunday"
+];
+
+document.getElementById("scoreboard").innerHTML =
+finalists.map((name, index) => `
+  <div class="contestant">
+    <div>
+      <div>FINALIST ${index + 1}</div>
+      <div class="name">${name}</div>
+    </div>
+    <div class="score">—</div>
+  </div>
+`).join("");
+</script>
+
+</body>
+</html>
