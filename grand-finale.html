@@ -4,8 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UMIC Season 10 - Grand Finale</title>
+<title>UMIC Season 10 - Stage 2 Live Scoreboard</title>
 <style>
+* { box-sizing: border-box; }
 body {
   margin: 0;
   font-family: Arial, sans-serif;
@@ -18,20 +19,20 @@ header {
   background: #170f30;
   border-bottom: 3px solid #e3bd62;
 }
-h1 { color: #e3bd62; }
-h2 { color: #e3bd62; }
+h1, h2 { color: #e3bd62; }
 .container {
   max-width: 900px;
   margin: auto;
   padding: 20px;
 }
-.schedule {
-  text-align: center;
+.schedule, .rules {
   background: #211a40;
   padding: 20px;
   border-radius: 12px;
   margin-bottom: 25px;
+  line-height: 1.7;
 }
+.schedule { text-align: center; }
 .contestant {
   background: #211a40;
   border: 1px solid #59477f;
@@ -41,6 +42,8 @@ h2 { color: #e3bd62; }
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 .name { font-size: 17px; font-weight: bold; }
 .score {
@@ -48,12 +51,20 @@ h2 { color: #e3bd62; }
   font-size: 24px;
   font-weight: bold;
 }
-.rules {
-  background: #211a40;
-  padding: 20px;
-  border-radius: 12px;
-  line-height: 1.7;
-  margin-top: 25px;
+.watch {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 11px 16px;
+  background: #e3bd62;
+  color: #170f30;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 7px;
+}
+.label {
+  color: #c9c1dc;
+  font-size: 12px;
+  margin-top: 8px;
 }
 footer {
   text-align: center;
@@ -61,8 +72,12 @@ footer {
   color: #c9c1dc;
   border-top: 2px solid #e3bd62;
 }
+@media(max-width:480px) {
+  .contestant { align-items: flex-start; }
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -77,9 +92,9 @@ footer {
 <div class="schedule">
   <h2>STAGE 2 LIVE SCOREBOARD</h2>
   <p>Facebook Reaction Voting</p>
-  <p>Opening: 15 December 2026 – 12:00 AM</p>
-  <p>Closing: 19 December 2026 – 9:00 PM</p>
-  <p>All times are Nigerian time.</p>
+  <p><strong>Opening:</strong> 15 December 2026 – 12:00 AM</p>
+  <p><strong>Closing:</strong> 19 December 2026 – 9:00 PM</p>
+  <p>All times are Nigerian time (WAT).</p>
   <strong>Five Qualified Finalists</strong>
 </div>
 
@@ -89,10 +104,10 @@ footer {
   <h2>VOTING RULES</h2>
   <p>1. Voting takes place on the Action by Grace Foundation Facebook Page.</p>
   <p>2. All Facebook reaction types count.</p>
-  <p>3. Only reactions from accounts following the Facebook Page qualify.</p>
-  <p>4. Verification will be conducted using the agreed hybrid verification process.</p>
+  <p>3. Only reactions from accounts following the Page qualify.</p>
+  <p>4. Verification follows the agreed hybrid verification process.</p>
   <p>5. The finalist with the highest verified valid reactions wins.</p>
-  <p><strong>Note:</strong> Scores displayed here are placeholders until verified results are entered. This page does not automatically collect Facebook reactions.</p>
+  <p><strong>Important:</strong> Scores must be verified and entered by the UMIC team. This page does not automatically retrieve Facebook reactions.</p>
 </div>
 
 </div>
@@ -105,22 +120,46 @@ footer {
 
 <script>
 const finalists = [
-  "Ekele PraiseGod",
-  "Alhassan Sussan Omojo",
-  "Gabriel Deborah",
-  "Alade Gabriel",
-  "Joy Sunday"
+{
+name: "Ekele PraiseGod",
+link: "https://www.facebook.com/share/r/153YPrzKwMQ/?mibextid=wwXIfr"
+},
+{
+name: "Alhassan Sussan Omojo",
+link: "https://www.facebook.com/share/r/1ET3e9oPMQ/?mibextid=wwXIfr"
+},
+{
+name: "Gabriel Deborah",
+link: "https://www.facebook.com/share/r/1H5upDMFpg/?mibextid=wwXIfr"
+},
+{
+name: "Alade Gabriel",
+link: "https://www.facebook.com/share/r/14w8in8CYGe/?mibextid=wwXIfr"
+},
+{
+name: "Joy Sunday",
+link: "https://www.facebook.com/share/v/1RfiizFCPs/?mibextid=wwXIfr"
+}
 ];
 
 document.getElementById("scoreboard").innerHTML =
-finalists.map((name, index) => `
-  <div class="contestant">
-    <div>
-      <div>FINALIST ${index + 1}</div>
-      <div class="name">${name}</div>
-    </div>
-    <div class="score">—</div>
+finalists.map((person, index) => `
+<div class="contestant">
+  <div>
+    <div>FINALIST ${index + 1}</div>
+    <div class="name">${person.name}</div>
+    <a class="watch"
+       href="${person.link}"
+       target="_blank"
+       rel="noopener noreferrer">
+       WATCH & VOTE ON FACEBOOK
+    </a>
   </div>
+  <div>
+    <div class="score">—</div>
+    <div class="label">Verified reactions</div>
+  </div>
+</div>
 `).join("");
 </script>
 
